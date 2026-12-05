@@ -1,0 +1,16 @@
+.env
+imagens_geradas/
+__pycache__/
+*.pyc
+
+# dados pessoais (não suba pro GitHub)
+senha.txt
+senha_juju.json
+memoria_juju.json
+estado_juju.json
+vida_interior.json
+conhecimento/*
+!conhecimento/LEIAME.txt
+*.exe
+*.zip
+*.lnk

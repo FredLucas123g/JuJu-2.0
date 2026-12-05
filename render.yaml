@@ -1,0 +1,18 @@
+# Publicação da Juju como site público no Render (https://render.com).
+# Veja DEPLOY_PUBLICO.md pro passo a passo.
+services:
+  - type: web
+    name: juju
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # 1 processo só: o modo público guarda as conversas na memória do servidor
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /saude
+    envVars:
+      - key: JUJU_MODO
+        value: publico
+      - key: GROQ_API_KEY
+        sync: false          # você digita o valor no painel do Render
+      - key: SECRET_KEY
+        generateValue: true  # o Render cria uma chave aleatória
