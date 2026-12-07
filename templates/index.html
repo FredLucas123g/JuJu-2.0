@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ nome_assistente }} — Assistente Pessoal</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ versao_estatico }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='abertura.css') }}?v={{ versao_estatico }}">
+<script>
+  // Decide, antes de aparecer qualquer coisa, se a animação de abertura toca:
+  // toca ao abrir a Juju e só repete depois de 30 min. (Troque 1800000 por 0
+  // pra tocar SEMPRE, ou apague este bloco pra nunca tocar.)
+  (function () {
+    var raiz = document.documentElement;
+    try {
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var ultima = Number(sessionStorage.getItem("juju_abertura")) || 0;
+      if (Date.now() - ultima < 1800000) return;
+    } catch (e) { /* sem sessionStorage: toca */ }
+    raiz.classList.add("abrindo");
+    // rede de segurança: se algo falhar, a interface aparece de qualquer jeito
+    setTimeout(function () { raiz.classList.remove("abrindo"); }, 15000);
+  })();
+</script>
+</head>
+<body>
+
+<div id="abertura" class="abertura" data-usuario="{{ nome_usuario }}" aria-hidden="true">
+  <svg class="abertura-hud" viewBox="-250 -250 500 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gradNucleo">
+        <stop offset="0%" stop-color="#f3e3ff"/>
+        <stop offset="45%" stop-color="#b660ff"/>
+        <stop offset="100%" stop-color="#7c2ee6" stop-opacity="0.15"/>
+      </radialGradient>
+    </defs>
+
+    <g class="hud-entrada e1"><g class="gira-h">
+      <circle class="hud-linha hud-fraca" r="232" stroke-width="1" stroke-dasharray="3 9"/>
+      <g id="hud-ticks"></g>
+    </g></g>
+
+    <g class="hud-entrada e2"><g class="gira-a">
+      <circle class="hud-linha" r="196" stroke-width="3" stroke-dasharray="120 40 30 40 200 60"/>
+    </g></g>
+
+    <g class="hud-entrada e3"><g class="gira-h-rapido">
+      <circle class="hud-linha" r="160" stroke-width="1.5" stroke-dasharray="2 7"/>
+      <circle class="hud-linha" r="146" stroke-width="5" stroke-dasharray="70 190 25 130"/>
+    </g></g>
+
+    <g class="hud-entrada e4"><g class="gira-a-rapido">
+      <circle class="hud-linha hud-fraca" r="112" stroke-width="2" stroke-dasharray="40 24"/>
+    </g></g>
+
+    <g class="hud-entrada e5">
+      <circle class="hud-linha" r="84" stroke-width="1"/>
+      <circle class="hud-nucleo" r="62"/>
+    </g>
+  </svg>
+
+  <div class="abertura-centro">
+    <div class="abertura-nome">{{ nome_assistente }}</div>
+    <div id="abertura-saudacao" class="abertura-saudacao"></div>
+  </div>
+
+  <div class="abertura-canto tl">{{ nome_assistente }} // SISTEMA PESSOAL</div>
+  <div class="abertura-canto tr"><span id="abertura-relogio">--:--:--</span></div>
+  <div class="abertura-canto bl">NÚCLEO · MEMÓRIA · VISÃO</div>
+  <div class="abertura-canto br">PROTOCOLO DE INICIALIZAÇÃO</div>
+
+  <div id="abertura-log" class="abertura-log"></div>
+
+  <div class="abertura-progresso">
+    <div class="abertura-barra"><div id="abertura-barra-preenchida"></div></div>
+    <span id="abertura-pct">0%</span>
+  </div>
+
+  <div class="abertura-pular">clique ou ESC para pular ▸</div>
+</div>
+
+<header class="topo">
+  <div class="topo-titulo">
+    <span class="led"></span>
+    <span class="nome">{{ nome_assistente }}</span>
+    <span class="subtitulo">· assistente pessoal online</span>
+  </div>
+  <div class="topo-botoes">
+    {% if exigir_senha %}<a id="btn-sair" class="botao-fantasma" href="/logout">sair</a>{% endif %}
+    <button id="btn-limpar" class="botao-fantasma">limpar</button>
+  </div>
+</header>
+
+<section class="area-avatar">
+  <div id="orb" class="olho">
+    <div class="iris">
+      <div class="pupila"></div>
+      <div class="brilho"></div>
+    </div>
+    <div class="palpebra-superior"></div>
+    <div class="palpebra-inferior"></div>
+  </div>
+  <div id="status-avatar" class="status-avatar">em repouso</div>
+</section>
+
+<main id="chat" class="chat"></main>
+
+<div id="chip-anexo" class="chip-anexo escondido">
+  📎 <span id="chip-anexo-nome"></span>
+  <button id="chip-anexo-remover" title="Remover anexo">✕</button>
+</div>
+
+<footer class="rodape">
+  <button id="btn-anexar" class="botao-icone" title="Anexar arquivo">📎</button>
+  <button id="btn-microfone" class="botao-icone" title="Gravar áudio">🎤</button>
+  <input id="campo-entrada" type="text" placeholder="Digite sua mensagem..." autocomplete="off">
+  <button id="btn-enviar" class="botao-enviar">Enviar</button>
+  <input id="input-arquivo" type="file" hidden>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}?v={{ versao_estatico }}"></script>
+<script src="{{ url_for('static', filename='abertura.js') }}?v={{ versao_estatico }}"></script>
+</body>
+</html>
