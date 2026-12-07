@@ -1,0 +1,255 @@
+/* ============================================================
+   Animação de abertura da Juju (estilo Jarvis)
+   Só aparece quando <html> tem a classe "abrindo" (veja index.html).
+   ============================================================ */
+
+/* Enquanto a abertura roda, a interface fica escondida */
+html.abrindo .topo,
+html.abrindo .area-avatar,
+html.abrindo .chat,
+html.abrindo .rodape,
+html.abrindo .chip-anexo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Quando acaba, cada parte entra uma de cada vez */
+html.revelar .topo { animation: entra-de-cima 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+html.revelar .area-avatar { animation: entra-zoom 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both; }
+html.revelar .chat { animation: entra-fade 0.8s ease 0.45s both; }
+html.revelar .rodape { animation: entra-de-baixo 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both; }
+
+@keyframes entra-de-cima { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+@keyframes entra-de-baixo { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes entra-zoom { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes entra-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Tela da abertura ---------- */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, #1b0b30 0%, #0a0510 62%, #050208 100%);
+  color: var(--cor-acento);
+  font-family: "Consolas", "Courier New", monospace;
+  cursor: pointer;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.abertura.saindo {
+  opacity: 0;
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+/* grade de fundo, bem sutil */
+.abertura::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(182, 96, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 96, 255, 0.07) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  animation: grade-in 1.4s ease both;
+}
+
+@keyframes grade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* linha de varredura que desce pela tela */
+.abertura::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  top: -120px;
+  background: linear-gradient(180deg, transparent, rgba(182, 96, 255, 0.16), transparent);
+  animation: varredura 3.2s linear 0.4s infinite;
+}
+
+@keyframes varredura { to { transform: translateY(calc(100vh + 240px)); } }
+
+/* ---------- HUD (anéis) ---------- */
+.abertura-hud {
+  position: absolute;
+  width: min(86vmin, 640px);
+  height: min(86vmin, 640px);
+  filter: drop-shadow(0 0 10px rgba(182, 96, 255, 0.55));
+}
+
+.abertura-hud * { transform-origin: 0 0; }
+
+.hud-entrada {
+  opacity: 0;
+  animation: anel-entra 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hud-entrada.e1 { animation-delay: 0.05s; }
+.hud-entrada.e2 { animation-delay: 0.25s; }
+.hud-entrada.e3 { animation-delay: 0.45s; }
+.hud-entrada.e4 { animation-delay: 0.65s; }
+.hud-entrada.e5 { animation-delay: 0.85s; }
+
+@keyframes anel-entra {
+  from { opacity: 0; transform: scale(0.35) rotate(-90deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.gira-h { animation: girar 46s linear infinite; }
+.gira-a { animation: girar 15s linear infinite reverse; }
+.gira-h-rapido { animation: girar 9s linear infinite; }
+.gira-a-rapido { animation: girar 6s linear infinite reverse; }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.hud-linha { fill: none; stroke: var(--cor-acento); stroke-linecap: round; }
+.hud-fraca { stroke: var(--cor-acento-escuro); }
+.hud-tick { stroke: var(--cor-acento); stroke-width: 1.2; opacity: 0.75; }
+.hud-tick.longo { stroke-width: 2; opacity: 1; }
+
+.hud-nucleo {
+  fill: url(#gradNucleo);
+  animation: nucleo-pulsa 1.8s ease-in-out infinite;
+}
+
+@keyframes nucleo-pulsa {
+  0%, 100% { transform: scale(0.94); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+/* ---------- Texto central ---------- */
+.abertura-centro {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+}
+
+.abertura-nome {
+  font-size: clamp(34px, 7.5vmin, 60px);
+  font-weight: bold;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em; /* compensa o espaçamento da última letra */
+  color: #f0e6ff;
+  text-shadow: 0 0 14px var(--cor-acento), 0 0 34px var(--cor-acento-escuro);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.9s ease, transform 0.9s ease, letter-spacing 1.2s ease;
+}
+
+.abertura.nome-on .abertura-nome {
+  opacity: 1;
+  transform: none;
+}
+
+.abertura-saudacao {
+  margin-top: 14px;
+  font-size: clamp(12px, 2.3vmin, 17px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cor-texto-secundario);
+  min-height: 1.4em;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.3s;
+}
+
+.abertura.nome-on .abertura-saudacao { opacity: 1; }
+
+/* ---------- Log de inicialização ---------- */
+.abertura-log {
+  position: absolute;
+  left: clamp(14px, 4vw, 48px);
+  bottom: clamp(60px, 14vh, 130px);
+  font-size: clamp(10px, 1.7vmin, 13px);
+  line-height: 1.75;
+  color: var(--cor-texto-secundario);
+  text-align: left;
+  max-width: 70vw;
+  transition: opacity 0.5s ease;
+}
+
+.abertura.nome-on .abertura-log { opacity: 0.25; }
+
+.abertura-log .linha-log { white-space: nowrap; overflow: hidden; }
+.abertura-log .ok { color: var(--cor-acento); margin-left: 8px; font-weight: bold; }
+.abertura-log .seta { color: var(--cor-acento); margin-right: 6px; }
+
+/* ---------- Barra de progresso ---------- */
+.abertura-progresso {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 6vh, 56px);
+  transform: translateX(-50%);
+  width: min(420px, 70vw);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.abertura-barra {
+  flex: 1;
+  height: 4px;
+  background: rgba(124, 46, 230, 0.25);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#abertura-barra-preenchida {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cor-acento-escuro), var(--cor-acento), #e6cbff);
+  box-shadow: 0 0 10px var(--cor-acento);
+  transition: width 0.35s ease-out;
+}
+
+#abertura-pct { min-width: 38px; text-align: right; color: var(--cor-acento); }
+
+/* ---------- Cantos do HUD ---------- */
+.abertura-canto {
+  position: absolute;
+  font-size: clamp(9px, 1.5vmin, 11px);
+  letter-spacing: 0.14em;
+  color: var(--cor-texto-secundario);
+  padding: 10px 14px;
+  border: 0 solid var(--cor-acento);
+  opacity: 0;
+  animation: grade-in 0.8s ease 0.6s both;
+}
+
+.abertura-canto.tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
+.abertura-canto.tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; text-align: right; }
+.abertura-canto.bl { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; }
+.abertura-canto.br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; text-align: right; }
+
+.abertura-pular {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: var(--cor-texto-secundario);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Telas estreitas (celular): sem os textos dos cantos de baixo */
+@media (max-width: 640px) {
+  .abertura-canto.bl,
+  .abertura-canto.br { display: none; }
+}
+
+/* Quem prefere menos movimento não vê a abertura (veja index.html) */
+@media (prefers-reduced-motion: reduce) {
+  .abertura { display: none; }
+}
