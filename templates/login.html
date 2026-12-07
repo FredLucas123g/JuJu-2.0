@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ nome_assistente }} — Acesso</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ versao_estatico }}">
+<style>
+  .tela-login {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 24px;
+  }
+  .caixa-login {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 300px;
+  }
+  .caixa-login input {
+    background: var(--cor-bolha-juju);
+    border: 1px solid var(--cor-acento-escuro);
+    color: var(--cor-texto);
+    border-radius: 8px;
+    padding: 0 14px;
+    height: 44px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    text-align: center;
+  }
+  .caixa-login input:focus { border-color: var(--cor-acento); }
+  .caixa-login button {
+    background: var(--cor-acento-escuro);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    height: 44px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .caixa-login button:hover { background: var(--cor-acento); }
+  .erro-login {
+    color: #ff8080;
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-titulo">
+    <span class="led"></span>
+    <span class="nome">{{ nome_assistente }}</span>
+    <span class="subtitulo">· acesso restrito</span>
+  </div>
+</header>
+
+<section class="tela-login">
+  <div id="orb" class="olho">
+    <div class="iris">
+      <div class="pupila"></div>
+      <div class="brilho"></div>
+    </div>
+  </div>
+
+  <form class="caixa-login" method="POST" action="{{ url_for('login') }}">
+    <input type="password" name="senha" placeholder="Senha" autofocus required>
+    <button type="submit">Entrar</button>
+    {% if erro %}
+    <div class="erro-login">{{ erro }}</div>
+    {% endif %}
+  </form>
+</section>
+
+</body>
+</html>
