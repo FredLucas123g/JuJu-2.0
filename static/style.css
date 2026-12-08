@@ -324,3 +324,31 @@ a.botao-fantasma {
 @media (max-width: 600px) {
   .bolha { max-width: 82%; }
 }
+
+.aviso-publico {
+  flex-shrink: 0;
+  padding: 6px 20px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  background: var(--cor-painel);
+  border-top: 1px solid rgba(124, 46, 230, 0.2);
+}
+
+/* ---------- Celular: evita o zoom automático ao digitar ----------
+   O Safari do iPhone (e alguns Androids) dá zoom em qualquer campo de texto
+   com letra menor que 16px quando você toca nele. Deixar 16px resolve sem
+   desligar o zoom manual (que é importante pra acessibilidade). */
+@media (max-width: 820px), (pointer: coarse) {
+  #campo-entrada,
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* sem zoom por toque duplo, mas o zoom de pinça continua funcionando */
+html {
+  touch-action: manipulation;
+}
