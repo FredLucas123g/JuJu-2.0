@@ -50,7 +50,7 @@ from ferramentas import (
 
 NOME_ASSISTENTE = "Juju"
 import modo
-NOME_USUARIO = "visitante" if modo.PUBLICO else (os.environ.get("USER") or os.environ.get("USERNAME") or "Chefe")
+NOME_USUARIO = "usuário" if modo.PUBLICO else (os.environ.get("USER") or os.environ.get("USERNAME") or "Chefe")
 MODELO = "openai/gpt-oss-120b"  # modelo flagship da Groq: maior, com raciocínio nativo embutido
 
 # A personalidade fixa e o estado evolutivo (vínculo, humor, fatos
