@@ -6,6 +6,7 @@
 <title>{{ nome_assistente }} — Assistente Pessoal</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ versao_estatico }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='abertura.css') }}?v={{ versao_estatico }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='animacoes.css') }}?v={{ versao_estatico }}">
 <script>
   // Decide, antes de aparecer qualquer coisa, se a animação de abertura toca:
   // toca ao abrir a Juju e só repete depois de 30 min. (Troque 1800000 por 0
@@ -110,6 +111,9 @@
   <button id="chip-anexo-remover" title="Remover anexo">✕</button>
 </div>
 
+{% if modo_publico %}
+<div class="aviso-publico">Assistente de IA: pode errar. Suas mensagens são enviadas a provedores de IA de terceiros (como a Groq), cujos termos valem. Nossa cópia da conversa é apagada depois de algumas horas sem uso. Não envie senhas, documentos ou dados pessoais sensíveis.</div>
+{% endif %}
 <footer class="rodape">
   <button id="btn-anexar" class="botao-icone" title="Anexar arquivo">📎</button>
   <button id="btn-microfone" class="botao-icone" title="Gravar áudio">🎤</button>
@@ -120,5 +124,6 @@
 
 <script src="{{ url_for('static', filename='script.js') }}?v={{ versao_estatico }}"></script>
 <script src="{{ url_for('static', filename='abertura.js') }}?v={{ versao_estatico }}"></script>
+<script src="{{ url_for('static', filename='animacoes.js') }}?v={{ versao_estatico }}"></script>
 </body>
 </html>
