@@ -1,0 +1,90 @@
+/* ============================================================
+   Animações extras da Juju: avatar (olho) e chat.
+   Carregado depois do style.css. Desligado com "reduzir movimento".
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+
+/* ---------- fundo: estrelinhas ---------- */
+#fundo-estrelas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* ---------- avatar ---------- */
+.area-avatar { position: relative; animation: av-flutua 6s ease-in-out infinite; }
+@keyframes av-flutua { 50% { translate: 0 -7px; } }
+
+.aura { position: absolute; left: 50%; top: 18px; width: 0; height: 0; pointer-events: none; }
+.aura i { position: absolute; border-radius: 50%; border: 2px dashed var(--cor-acento); opacity: .55;
+  width: var(--s); height: var(--s); left: calc(var(--s) / -2); top: calc(61px - var(--s) / 2);
+  animation: av-gira var(--d) linear infinite; }
+.aura i:nth-child(1) { --s: 190px; --d: 24s; border-width: 1px; }
+.aura i:nth-child(2) { --s: 224px; --d: 14s; border-style: dotted; animation-direction: reverse; }
+.aura i:nth-child(3) { --s: 258px; --d: 38s; border-width: 1px; opacity: .3; }
+.aura i::after { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; margin-left: -3px;
+  border-radius: 50%; background: #f3e3ff; box-shadow: 0 0 10px 3px var(--cor-acento); }
+@keyframes av-gira { to { transform: rotate(360deg); } }
+.area-avatar:has(.olho.pensando) .aura i { animation-duration: calc(var(--d) / 5); opacity: .9; }
+
+.olho { transition: box-shadow .4s, border-color .4s; }
+.olho::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 2;
+  box-shadow: inset 0 0 0 0 transparent; animation: av-respira 4s ease-in-out infinite; }
+@keyframes av-respira { 50% { box-shadow: inset 0 0 26px 4px rgba(182, 96, 255, .35); } }
+.olho.pensando::after { content: ""; position: absolute; left: 0; right: 0; height: 34%; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(230, 203, 255, .4), transparent); animation: av-escaneia 1.3s linear infinite; }
+@keyframes av-escaneia { from { top: -34%; } to { top: 100%; } }
+.olho.pensando .iris { animation: av-iris 1.1s ease-in-out infinite; }
+@keyframes av-iris { 50% { box-shadow: 0 0 34px 6px var(--cor-acento); filter: brightness(1.25); } }
+
+.olho.ouvindo .iris { transform: translate(-50%, calc(-50% + 15px)) !important; }
+.olho.ouvindo .pupila { transform: translate(-50%, -50%) scale(1.3); }
+.pupila { transition: transform .25s; }
+.olho.falando .pupila { transform: translate(-50%, -50%) scale(1.45); }
+.olho.falando { border-color: #e6cbff; box-shadow: 0 0 50px rgba(182, 96, 255, .8), inset 0 0 20px rgba(0, 0, 0, .5); }
+.olho.erro { animation: av-treme .5s ease; border-color: #ff6b8a; }
+@keyframes av-treme { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+
+.onda { position: absolute; left: 50%; top: 79px; width: 140px; height: 122px; margin: -61px 0 0 -70px; border-radius: 50%;
+  border: 2px solid var(--cor-acento); pointer-events: none; animation: av-onda 1.3s ease-out forwards; }
+@keyframes av-onda { from { transform: scale(.9); opacity: .8; } to { transform: scale(2.3); opacity: 0; } }
+.fagulha { position: absolute; left: 50%; top: 79px; width: 6px; height: 6px; border-radius: 50%; background: #f3e3ff;
+  box-shadow: 0 0 8px 2px var(--cor-acento); pointer-events: none; animation: av-fagulha 1.2s ease-out forwards; }
+@keyframes av-fagulha { to { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; } }
+
+.status-avatar { transition: color .3s; }
+.area-avatar:has(.olho.pensando) .status-avatar { color: var(--cor-acento); animation: av-pisca-txt 1s ease-in-out infinite; }
+@keyframes av-pisca-txt { 50% { opacity: .45; } }
+.topo .nome { animation: av-nome 4s ease-in-out infinite; }
+@keyframes av-nome { 50% { text-shadow: 0 0 14px var(--cor-acento); } }
+
+/* ---------- chat ---------- */
+.chat { scroll-behavior: smooth; }
+.linha.usuario { animation: ch-dir .45s cubic-bezier(.2, 1.3, .3, 1) both; transform-origin: right bottom; }
+.linha.juju { animation: ch-esq .5s cubic-bezier(.2, 1.3, .3, 1) both; transform-origin: left bottom; }
+@keyframes ch-dir { from { opacity: 0; transform: translateX(40px) scale(.85); } }
+@keyframes ch-esq { from { opacity: 0; transform: translateX(-40px) scale(.85); filter: blur(4px); } }
+.linha.juju.nova .bolha { animation: ch-brilho 1.4s ease-out; }
+@keyframes ch-brilho { 0% { box-shadow: 0 0 22px 4px rgba(182, 96, 255, .7); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.pal { display: inline-block; white-space: pre-wrap; animation: ch-pal .45s ease both; animation-delay: var(--a); }
+@keyframes ch-pal { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+.bolha img { animation: ch-img .8s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ch-img { from { opacity: 0; transform: scale(.8); filter: blur(10px); } }
+
+.digitando .bolha { display: flex; gap: 5px; align-items: center; padding: 14px 16px; }
+.digitando .bolha span { width: 8px; height: 8px; border-radius: 50%; background: var(--cor-acento); animation: ch-ponto 1s ease-in-out infinite; }
+.digitando .bolha span:nth-child(2) { animation-delay: .15s; }
+.digitando .bolha span:nth-child(3) { animation-delay: .3s; }
+@keyframes ch-ponto { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-7px); opacity: 1; } }
+
+/* ---------- rodapé ---------- */
+#campo-entrada { transition: border-color .3s, box-shadow .3s; }
+#campo-entrada:focus { box-shadow: 0 0 0 3px rgba(182, 96, 255, .2), 0 0 22px rgba(182, 96, 255, .35); animation: ch-foco 2.4s ease-in-out infinite; }
+@keyframes ch-foco { 50% { box-shadow: 0 0 0 4px rgba(182, 96, 255, .3), 0 0 30px rgba(182, 96, 255, .55); } }
+.botao-icone { transition: transform .2s, background .2s; }
+.botao-icone:hover { transform: translateY(-3px) rotate(-6deg); }
+.botao-enviar { position: relative; overflow: hidden; transition: transform .15s, background .2s, box-shadow .3s; }
+.botao-enviar:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(182, 96, 255, .5); }
+.botao-enviar:active:not(:disabled) { transform: scale(.94); }
+.botao-enviar .rip { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: rgba(255, 255, 255, .55);
+  pointer-events: none; animation: ch-rip .6s ease-out forwards; }
+@keyframes ch-rip { to { transform: scale(14); opacity: 0; } }
+.botao-fantasma { transition: background .2s, color .2s, transform .2s; }
+.botao-fantasma:hover { transform: translateY(-2px); }
+}
